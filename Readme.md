@@ -1,10 +1,9 @@
-# 📋 Projeto API RESTful com Node.js, Express, Sequelize e MySQL
+# 💰 Backend - FinSecure
 
-Este é um projeto de **API RESTful robusta, modular e segura**,, utilizando a stack Node.js com JavaScript, integrada a um banco de dados relacional **MySQL**, com mapeamento de dados feito por meio do **Sequelize**.
+Este projeto é o backend de uma aplicação web de finanças pessoais, responsável por gerenciar **usuários**, **categorias** e **transações**.
+Ele foi desenvolvido utilizando **Node.js** com **Express**, aplicando uma estrutura modular para facilitar a manutenção e escalabilidade.
 
-O sistema foi projetado para refletir a estrutura de um backend de aplicação real, com foco em **organização de código, segurança, modularidade e facilidade de escalabilidade**.
-
-**Última Atualização:** 05 Jun. 2025
+**Última Atualização:** 07 Out. 2025
 
 ---
 
@@ -18,7 +17,6 @@ O sistema foi projetado para refletir a estrutura de um backend de aplicação r
 - Sequelize                 # Abstração e manipulação de dados
 - bcryptjs                  # Criptografia de senhas 
 - JWT                       # Autenticação com tokens seguros
-- Swagger                   # Documentação interativa da API
 ```
 
 ---
@@ -26,11 +24,10 @@ O sistema foi projetado para refletir a estrutura de um backend de aplicação r
 ## 📁 Estrutura do Projeto
 
 ```bash
-productsystemapi_/ 
+finSecure_backend/ 
 │-- src/ 
 │ ├── config/               # Configurações do projeto (DB, .env, etc.)
 │ ├── controllers/          # Lógica de controle de cada rota
-│ ├── docs/                 # Documentação Swagger
 │ ├── errors/               # Erros, logs com mensagens e status
 │ ├── middlewares/          # Autenticação
 │ ├── models/               # Entidades do Sequelize (tabelas do banco) 
@@ -45,7 +42,7 @@ productsystemapi_/
 
 1. **Clone o repositório**  
    ```bash
-   git clone git@github.com:function404/productsystemapi_.git
+   git clone git@github.com:Felipe-G-Schmitt/finSecure_Backend.git
    ```
 
 2. **Instalar dependências**  
@@ -74,29 +71,23 @@ Servidor rodando em: http://localhost:3001
 ### 👤 Usuários (`/api/users`)
 - `GET /api/users` – Listar todos os usuários
 - `GET /api/users/:id` – Buscar usuário por ID
-- `POST /api/users` - Cadastro de novo usuário
+- `POST /api/users` – Cadastro de novo usuário
 - `PUT /api/users/:id` – Atualizar usuário
 - `DELETE /api/users/:id` – Deletar usuário
 
 ### 📃 Categorias (`/api/categories`)
 - `GET /api/categories` – Listar todas as categorias
-- `GET /api/categories/:id` – Buscar categorias por ID
-- `POST /api/categories` – Cadastro de nova categorias
-- `PUT /api/categories/:id` – Atualizar categorias
-- `DELETE /api/categories/:id` – Deletar categorias
+- `GET /api/categories/:id` – Buscar categoria por ID
+- `POST /api/categories` – Cadastro de nova categoria
+- `PUT /api/categories/:id` – Atualizar categoria
+- `DELETE /api/categories/:id` – Deletar categoria
 
-### 📦 Produto (`/api/products`)
-- `GET /api/products` – Listar todos os produtos
-- `GET /api/products/:id` – Buscar produto por ID
-- `POST /api/products` – Cadastro de novo produto
-- `PUT /api/products/:id` – Atualizar produto
-- `DELETE /api/products/:id` – Deletar produto
-
-### ✅ Pedidos (`/api/orders`)
-- `GET /api/orders/user` – Listar todos as pedidos do usuário autenticado
-- `GET /api/orders/:id` – Buscar pedido por ID
-- `POST /api/orders` – Criação de um pedido
-- `DELETE /api/orders/:id` – Deletar pedido
+### 💰 Transações (`/api/transactions`)
+- `GET /api/transactions` – Listar todas as transações
+- `GET /api/transactions/:id` – Buscar transação por ID
+- `POST /api/transactions` – Criação de nova transação
+- `PUT /api/transactions/:id` – Atualizar transação
+- `DELETE /api/transactions/:id` – Deletar transação
 
 > Todos os endpoints (exceto `/register` e `/login`) exigem token JWT válido.
 
@@ -115,3 +106,35 @@ Authorization: Bearer <seu_token>
 ## 📝 Licença
 
 Projeto desenvolvido para fins educacionais e pode ser utilizado livremente para estudos.
+
+---
+
+## 💻 Equipe
+
+Este projeto foi desenvolvido por:
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/drypzz">
+        <img src="https://avatars.githubusercontent.com/u/79218936?v=4" width="100px;" alt="Foto de Gustavo"/>
+        <br />
+        <sub><b>Gustavo (@drypzz)</b></sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/function404">
+        <img src="https://avatars.githubusercontent.com/u/79523461?v=4" width="100px;" alt="Foto de Lincoln"/>
+        <br />
+        <sub><b>Lincoln (@function404)</b></sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/Felipe-G-Schmitt">
+        <img src="https://avatars.githubusercontent.com/u/79218944?v=4" width="100px;" alt="Foto de Felipe Schmitt"/>
+        <br />
+        <sub><b>Felipe Schmitt (@Felipe-G-Schmitt)</b></sub>
+      </a>
+    </td>
+  </tr>
+</table>
